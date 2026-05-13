@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html class="dark" lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <title>Diffuser - Visual Motion that Diffuser Limits</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700&amp;family=Inter:wght@400&amp;family=Space+Grotesk:wght@600&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet">
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-bright": "#363a3b",
+                        "on-surface-variant": "#bec8ca",
+                        "primary-fixed": "#a1eff8",
+                        "on-tertiary-fixed-variant": "#004c69",
+                        "secondary-fixed": "#dae2fd",
+                        "surface-variant": "#323537",
+                        "tertiary-container": "#c4e7ff",
+                        "surface-container-low": "#191c1e",
+                        "tertiary-fixed-dim": "#7bd0ff",
+                        "on-primary-fixed-variant": "#004f55",
+                        "inverse-primary": "#026971",
+                        "error-container": "#93000a",
+                        "on-tertiary-container": "#006c93",
+                        "surface-dim": "#101415",
+                        "inverse-on-surface": "#2d3133",
+                        "on-primary-container": "#126f77",
+                        "on-secondary": "#283044",
+                        "tertiary-fixed": "#c4e7ff",
+                        "on-primary": "#00363b",
+                        "surface-tint": "#85d3dc",
+                        "primary": "#ffffff",
+                        "outline": "#889394",
+                        "surface-container-lowest": "#0b0f10",
+                        "secondary": "#bec6e0",
+                        "outline-variant": "#3f494a",
+                        "error": "#ffb4ab",
+                        "on-secondary-fixed-variant": "#3f465c",
+                        "inverse-surface": "#e0e3e5",
+                        "primary-container": "#a1eff8",
+                        "primary-fixed-dim": "#85d3dc",
+                        "on-background": "#e0e3e5",
+                        "surface-container": "#1d2022",
+                        "surface": "#101415",
+                        "secondary-container": "#3f465c",
+                        "surface-container-high": "#272a2c",
+                        "background": "#101415",
+                        "on-tertiary": "#00354a",
+                        "on-primary-fixed": "#002023",
+                        "on-secondary-container": "#adb4ce",
+                        "on-surface": "#e0e3e5",
+                        "on-error": "#690005",
+                        "tertiary": "#ffffff",
+                        "secondary-fixed-dim": "#bec6e0",
+                        "on-tertiary-fixed": "#001e2c",
+                        "on-secondary-fixed": "#131b2e",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-highest": "#323537"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "gutter": "2rem",
+                        "margin-mobile": "1.5rem",
+                        "margin-desktop": "5rem",
+                        "stack-xl": "8rem",
+                        "container-max": "1440px",
+                        "stack-md": "4rem",
+                        "stack-sm": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Montserrat"],
+                        "display-lg": ["Montserrat"],
+                        "headline-lg": ["Montserrat"],
+                        "headline-lg-mobile": ["Montserrat"],
+                        "body-lg": ["Inter"],
+                        "label-caps": ["Space Grotesk"],
+                        "body-md": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["30px", { "lineHeight": "1.3", "fontWeight": "500" }],
+                        "display-lg": ["72px", { "lineHeight": "1.1", "letterSpacing": "-0.04em", "fontWeight": "700" }],
+                        "headline-lg": ["48px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "headline-lg-mobile": ["32px", { "lineHeight": "1.2", "fontWeight": "600" }],
+                        "body-lg": ["18px", { "lineHeight": "1.6", "fontWeight": "400" }],
+                        "label-caps": ["12px", { "lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "600" }],
+                        "body-md": ["16px", { "lineHeight": "1.6", "fontWeight": "400" }]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .glass-panel {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(161, 239, 248, 0.1);
+        }
+        .glass-panel:hover {
+            border: 1px solid rgba(161, 239, 248, 0.4);
+        }
+        .ambient-glow {
+            position: absolute;
+            width: 300px;
+            height: 300px;
+            background: rgba(161, 239, 248, 0.05);
+            filter: blur(100px);
+            z-index: 0;
+            pointer-events: none;
+        }
+        .text-gradient {
+            background: linear-gradient(to right, #ffffff, #a1eff8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+    </style>
+    <style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:ui-sans-serif, system-ui, sans-serif, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol", "Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}[type='text'],input:where(:not([type])),[type='email'],[type='url'],[type='password'],[type='number'],[type='date'],[type='datetime-local'],[type='month'],[type='search'],[type='tel'],[type='time'],[type='week'],[multiple],textarea,select{-webkit-appearance:none;appearance:none;background-color:#fff;border-color:#6b7280;border-width:1px;border-radius:0px;padding-top:0.5rem;padding-right:0.75rem;padding-bottom:0.5rem;padding-left:0.75rem;font-size:1rem;line-height:1.5rem;--tw-shadow:0 0 #0000;}[type='text']:focus, input:where(:not([type])):focus, [type='email']:focus, [type='url']:focus, [type='password']:focus, [type='number']:focus, [type='date']:focus, [type='datetime-local']:focus, [type='month']:focus, [type='search']:focus, [type='tel']:focus, [type='time']:focus, [type='week']:focus, [multiple]:focus, textarea:focus, select:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);border-color:#2563eb}input::placeholder,textarea::placeholder{color:#6b7280;opacity:1}::-webkit-datetime-edit-fields-wrapper{padding:0}::-webkit-date-and-time-value{min-height:1.5em;text-align:inherit}::-webkit-datetime-edit{display:inline-flex}::-webkit-datetime-edit,::-webkit-datetime-edit-year-field,::-webkit-datetime-edit-month-field,::-webkit-datetime-edit-day-field,::-webkit-datetime-edit-hour-field,::-webkit-datetime-edit-minute-field,::-webkit-datetime-edit-second-field,::-webkit-datetime-edit-millisecond-field,::-webkit-datetime-edit-meridiem-field{padding-top:0;padding-bottom:0}select{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");background-position:right 0.5rem center;background-repeat:no-repeat;background-size:1.5em 1.5em;padding-right:2.5rem;print-color-adjust:exact}[multiple],[size]:where(select:not([size="1"])){background-image:initial;background-position:initial;background-repeat:unset;background-size:initial;padding-right:0.75rem;print-color-adjust:unset}[type='checkbox'],[type='radio']{-webkit-appearance:none;appearance:none;padding:0;print-color-adjust:exact;display:inline-block;vertical-align:middle;background-origin:border-box;-webkit-user-select:none;user-select:none;flex-shrink:0;height:1rem;width:1rem;color:#2563eb;background-color:#fff;border-color:#6b7280;border-width:1px;--tw-shadow:0 0 #0000}[type='checkbox']{border-radius:0px}[type='radio']{border-radius:100%}[type='checkbox']:focus,[type='radio']:focus{outline:2px solid transparent;outline-offset:2px;--tw-ring-inset:var(--tw-empty,/*!*/ /*!*/);--tw-ring-offset-width:2px;--tw-ring-offset-color:#fff;--tw-ring-color:#2563eb;--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow)}[type='checkbox']:checked,[type='radio']:checked{border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:center;background-repeat:no-repeat}[type='checkbox']:checked{background-image:url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3cpath d='M12.207 4.793a1 1 0 010 1.414l-5 5a1 1 0 01-1.414 0l-2-2a1 1 0 011.414-1.414L6.5 9.086l4.293-4.293a1 1 0 011.414 0z'/%3e%3c/svg%3e");}@media (forced-colors: active) {[type='checkbox']:checked{-webkit-appearance:auto;appearance:auto}}[type='radio']:checked{background-image:url("data:image/svg+xml,%3csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3e%3ccircle cx='8' cy='8' r='3'/%3e%3c/svg%3e");}@media (forced-colors: active) {[type='radio']:checked{-webkit-appearance:auto;appearance:auto}}[type='checkbox']:checked:hover,[type='checkbox']:checked:focus,[type='radio']:checked:hover,[type='radio']:checked:focus{border-color:transparent;background-color:currentColor}[type='checkbox']:indeterminate{background-image:url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 16 16'%3e%3cpath stroke='white' stroke-linecap='round' stroke-linejoin='round' stroke-width='2' d='M4 8h8'/%3e%3c/svg%3e");border-color:transparent;background-color:currentColor;background-size:100% 100%;background-position:center;background-repeat:no-repeat;}@media (forced-colors: active) {[type='checkbox']:indeterminate{-webkit-appearance:auto;appearance:auto}}[type='checkbox']:indeterminate:hover,[type='checkbox']:indeterminate:focus{border-color:transparent;background-color:currentColor}[type='file']{background:unset;border-color:inherit;border-width:0;border-radius:0;padding:0;font-size:unset;line-height:inherit}[type='file']:focus{outline:1px solid ButtonText;outline:1px auto -webkit-focus-ring-color}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0px}.bottom-0{bottom:0px}.left-0{left:0px}.left-1\/2{left:50%}.right-0{right:0px}.top-0{top:0px}.top-1\/2{top:50%}.z-0{z-index:0}.z-10{z-index:10}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-10{margin-bottom:2.5rem}.mb-12{margin-bottom:3rem}.mb-2{margin-bottom:0.5rem}.mb-4{margin-bottom:1rem}.mb-6{margin-bottom:1.5rem}.mb-8{margin-bottom:2rem}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-1{height:0.25rem}.h-20{height:5rem}.h-64{height:16rem}.h-\[500px\]{height:500px}.h-\[512px\]{height:512px}.h-full{height:100%}.min-h-\[884px\]{min-height:884px}.min-h-\[921px\]{min-height:921px}.w-20{width:5rem}.w-\[500px\]{width:500px}.w-full{width:100%}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-container-max{max-width:1440px}.max-w-xl{max-width:36rem}.-translate-x-1\/2{--tw-translate-x:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.scale-95{--tw-scale-x:.95;--tw-scale-y:.95;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.flex-col{flex-direction:column}.items-end{align-items:flex-end}.items-center{align-items:center}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-0{gap:0px}.gap-2{gap:0.5rem}.gap-4{gap:1rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-gutter{gap:2rem}.overflow-hidden{overflow:hidden}.overflow-x-hidden{overflow-x:hidden}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-white\/5{border-color:rgb(255 255 255 / 0.05)}.bg-background{--tw-bg-opacity:1;background-color:rgb(16 20 21 / var(--tw-bg-opacity, 1))}.bg-background\/20{background-color:rgb(16 20 21 / 0.2)}.bg-background\/80{background-color:rgb(16 20 21 / 0.8)}.bg-primary-fixed{--tw-bg-opacity:1;background-color:rgb(161 239 248 / var(--tw-bg-opacity, 1))}.bg-surface-dim{--tw-bg-opacity:1;background-color:rgb(16 20 21 / var(--tw-bg-opacity, 1))}.bg-surface-dim\/50{background-color:rgb(16 20 21 / 0.5)}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.bg-gradient-to-t{background-image:linear-gradient(to top, var(--tw-gradient-stops))}.from-background\/80{--tw-gradient-from:rgb(16 20 21 / 0.8) var(--tw-gradient-from-position);--tw-gradient-to:rgb(16 20 21 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-transparent{--tw-gradient-from:transparent var(--tw-gradient-from-position);--tw-gradient-to:rgb(0 0 0 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-primary-fixed{--tw-gradient-to:rgb(161 239 248 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #a1eff8 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-transparent{--tw-gradient-to:transparent var(--tw-gradient-to-position)}.object-cover{object-fit:cover}.p-16{padding:4rem}.p-6{padding:1.5rem}.p-8{padding:2rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.px-8{padding-left:2rem;padding-right:2rem}.px-margin-mobile{padding-left:1.5rem;padding-right:1.5rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-5{padding-top:1.25rem;padding-bottom:1.25rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-stack-md{padding-top:4rem;padding-bottom:4rem}.py-stack-xl{padding-top:8rem;padding-bottom:8rem}.pt-\[100px\]{padding-top:100px}.text-center{text-align:center}.font-body-lg{font-family:Inter}.font-body-md{font-family:Inter}.font-display-lg{font-family:Montserrat}.font-headline-lg{font-family:Montserrat}.font-headline-md{font-family:Montserrat}.font-label-caps{font-family:Space Grotesk}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[18px\]{font-size:18px}.text-\[24px\]{font-size:24px}.text-\[36px\]{font-size:36px}.text-body-lg{font-size:18px;line-height:1.6;font-weight:400}.text-body-md{font-size:16px;line-height:1.6;font-weight:400}.text-display-lg{font-size:72px;line-height:1.1;letter-spacing:-0.04em;font-weight:700}.text-headline-lg{font-size:48px;line-height:1.2;font-weight:600}.text-headline-lg-mobile{font-size:32px;line-height:1.2;font-weight:600}.text-headline-md{font-size:30px;line-height:1.3;font-weight:500}.text-label-caps{font-size:12px;line-height:1.0;letter-spacing:0.1em;font-weight:600}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.font-medium{font-weight:500}.italic{font-style:italic}.leading-tight{line-height:1.25}.tracking-tighter{letter-spacing:-0.05em}.text-on-primary-fixed{--tw-text-opacity:1;color:rgb(0 32 35 / var(--tw-text-opacity, 1))}.text-on-surface{--tw-text-opacity:1;color:rgb(224 227 229 / var(--tw-text-opacity, 1))}.text-on-surface-variant{--tw-text-opacity:1;color:rgb(190 200 202 / var(--tw-text-opacity, 1))}.text-primary{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-primary-fixed{--tw-text-opacity:1;color:rgb(161 239 248 / var(--tw-text-opacity, 1))}.text-primary-fixed\/30{color:rgb(161 239 248 / 0.3)}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.opacity-0{opacity:0}.opacity-20{opacity:0.2}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-xl{--tw-backdrop-blur:blur(24px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-opacity{transition-property:opacity;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-500{transition-duration:500ms}.ease-out{transition-timing-function:cubic-bezier(0, 0, 0.2, 1)}.selection\:bg-primary-fixed *::selection{--tw-bg-opacity:1;background-color:rgb(161 239 248 / var(--tw-bg-opacity, 1))}.selection\:text-on-primary-fixed *::selection{--tw-text-opacity:1;color:rgb(0 32 35 / var(--tw-text-opacity, 1))}.selection\:bg-primary-fixed::selection{--tw-bg-opacity:1;background-color:rgb(161 239 248 / var(--tw-bg-opacity, 1))}.selection\:text-on-primary-fixed::selection{--tw-text-opacity:1;color:rgb(0 32 35 / var(--tw-text-opacity, 1))}.hover\:scale-100:hover{--tw-scale-x:1;--tw-scale-y:1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:bg-background\/10:hover{background-color:rgb(16 20 21 / 0.1)}.hover\:bg-opacity-90:hover{--tw-bg-opacity:0.9}.hover\:text-primary:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:text-primary-fixed:hover{--tw-text-opacity:1;color:rgb(161 239 248 / var(--tw-text-opacity, 1))}.hover\:opacity-90:hover{opacity:0.9}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:opacity-100{opacity:1}@media (min-width: 640px){.sm\:flex-row{flex-direction:row}}@media (min-width: 768px){.md\:col-span-4{grid-column:span 4 / span 4}.md\:col-span-5{grid-column:span 5 / span 5}.md\:col-span-6{grid-column:span 6 / span 6}.md\:col-span-8{grid-column:span 8 / span 8}.md\:col-start-7{grid-column-start:7}.md\:mb-0{margin-bottom:0px}.md\:block{display:block}.md\:flex{display:flex}.md\:hidden{display:none}.md\:h-auto{height:auto}.md\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:p-12{padding:3rem}.md\:px-margin-desktop{padding-left:5rem;padding-right:5rem}.md\:text-display-lg{font-size:72px;line-height:1.1;letter-spacing:-0.04em;font-weight:700}}</style></head>
+<body class="bg-background text-on-surface antialiased min-h-[884px] selection:bg-primary-fixed selection:text-on-primary-fixed overflow-x-hidden" data-stitch-vh="min-h-[884px]===min-h-screen" data-mode="connect">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-background/80 backdrop-blur-xl border-b border-white/5">
+    <div class="flex justify-between items-center w-full px-margin-mobile md:px-margin-desktop py-6 max-w-container-max mx-auto">
+        <div class="font-headline-md text-headline-md tracking-tighter text-primary">Diffuser</div>
+        <ul class="hidden md:flex gap-8 items-center">
+            <li><a class="text-on-surface-variant font-medium font-label-caps text-label-caps hover:text-primary-fixed transition-colors duration-200" href="#">Work</a></li>
+            <li><a class="text-on-surface-variant font-medium font-label-caps text-label-caps hover:text-primary-fixed transition-colors duration-200" href="#">Process</a></li>
+            <li class=""><a class="text-on-surface-variant font-medium font-label-caps text-label-caps hover:text-primary-fixed transition-colors duration-200" href="#">Studio</a></li>
+            <li><a class="text-on-surface-variant font-medium font-label-caps text-label-caps hover:text-primary-fixed transition-colors duration-200" href="#">Contact</a></li>
+        </ul>
+        <button class="bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps px-6 py-3 rounded hover:opacity-90 transition-opacity duration-200 scale-95 hover:scale-100 ease-out hidden md:block">
+                Start Project
+            </button>
+        <button class="md:hidden text-primary">
+            <span class="material-symbols-outlined">menu</span>
+        </button>
+    </div>
+</nav>
+<main class="pt-[100px]">
+    <!-- Hero Section -->
+    <section class="relative min-h-[921px] flex flex-col justify-center items-center px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto text-center py-stack-xl">
+        <div class="ambient-glow top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2"></div>
+        <div class="relative z-10 max-w-4xl">
+            <h1 class="font-display-lg text-display-lg md:text-display-lg text-headline-lg-mobile text-gradient mb-8">
+                    Visual Motion that Diffuses Limits
+                </h1>
+            <p class="font-body-lg text-body-lg text-on-surface-variant mb-12 max-w-2xl mx-auto">
+                    Kami menciptakan pengalaman visual sinematik tingkat tinggi. Memadukan estetika kelas dunia dengan presisi teknis untuk menghasilkan animasi yang tidak hanya bergerak, tetapi bernapas.
+                </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <button class="bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps px-8 py-4 rounded hover:bg-opacity-90 transition-all duration-200">
+                        LIHAT KARYA KAMI
+                    </button>
+                <button class="glass-panel text-primary font-label-caps text-label-caps px-8 py-4 rounded transition-all duration-200 flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">play_circle</span>
+                        SHOWREEL 2024
+                    </button>
+            </div>
+        </div>
+        <!-- Hero Video Abstract Background -->
+        <div class="absolute inset-0 z-0 opacity-20 pointer-events-none overflow-hidden">
+            <img alt="Abstract digital motion graphics" class="w-full h-full object-cover" data-alt="A cinematic, abstract motion graphics frame showing flowing waves of light and geometric refractions. The scene is rendered in high-end 3D software with a deep space navy background and vibrant, glowing ice blue streaks of light. The composition is highly dynamic, suggesting fluid movement and technological sophistication." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTudPgazLVOhhdaR_bRFu0uDEpQSjMJrDTDH92YwCXQoJz106drtKLXfdAiMM4KVwTLK2_x1yf9L10DYX9O-PfrZT6sTGzc6gcRLFos61TvrVyDlkYW89zjcu85I_mQKi9B_jBw0gZCn_bVLdRlSI1T-FeCrOIN9HoUQ-7GKel5SU2t6wIJziaFq4t35gn6A-qdTzMJgKnZWZ6CtG6dQau788kcSXFDm5vP9cyVKtFOMpiVo-4k9DHkieKpBIZm9_JsvVVcb5NXZk">
+        </div>
+    </section>
+    <!-- About Section -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-xl border-t border-white/5 relative">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter items-center">
+            <div class="md:col-span-5 mb-8 md:mb-0">
+                <h2 class="font-label-caps text-label-caps text-primary-fixed mb-4">TENTANG KAMI</h2>
+                <h3 class="font-headline-lg text-headline-lg text-primary leading-tight">
+                        Mendefinisikan ulang batas antara realitas dan imajinasi digital.
+                    </h3>
+            </div>
+            <div class="md:col-start-7 md:col-span-6">
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-6">
+                        Di Diffuser, visi kami adalah mengubah konsep abstrak menjadi narasi visual yang mendalam. Kami tidak sekadar menganimasikan objek; kami merancang aliran, cahaya, dan ruang untuk menceritakan kisah brand Anda dengan cara yang paling memukau.
+                    </p>
+                <p class="font-body-lg text-body-lg text-on-surface-variant">
+                        Pendekatan glassmorphism dan minimalisme sinematik kami memastikan bahwa setiap karya yang kami hasilkan menonjol di pasar global yang bising, memberikan kejernihan dan dampak maksimal.
+                    </p>
+            </div>
+        </div>
+    </section>
+    <!-- Galeri Section -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-xl relative">
+        <div class="ambient-glow top-0 right-0"></div>
+        <div class="mb-12 flex justify-between items-end">
+            <div>
+                <h2 class="font-label-caps text-label-caps text-primary-fixed mb-2">GALERI</h2>
+                <h3 class="font-headline-md text-headline-md text-primary">Keahlian Inti Kami</h3>
+            </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Card 1 -->
+            <div class="glass-panel rounded-lg overflow-hidden group cursor-pointer">
+                <div class="h-64 overflow-hidden relative">
+                    <img alt="Motion Showreel" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A dynamic 3D rendering showing abstract geometric forms floating in a dark, atmospheric void. The shapes are illuminated by sharp, cool ice-blue rim lighting, creating a sleek, high-tech aesthetic. Subtle motion blur implies high speed and fluid movement, characteristic of premium motion design showreels." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAGrc3O6o1_Z9_e6DDUL0kVTmauZkECPOQYTWRumL4rzqR19sfRNHZBOR5Rfi5CIYGMN93yZB6ZbReQIW4-tyToUK5LxDxxV3jJ9t-wB2tr-hET4EMXg5fqJ_iKFOWI-28H4jlwxLnc4tqY5rGZTcjF9MNsNLosTJROKJ8Nh6LBALhNUHq1QVRzjlN1E86Ja9AB2C7Rl1q5hQ2sy0PNOh2clU307eeDukdEDHbIGnh9H5egtzw_QkSYK4Uidd6iaVWVLhzWheuAlPI">
+                    <div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+                </div>
+                <div class="p-6">
+                    <h4 class="font-headline-md text-headline-md text-primary text-[24px] mb-2">Motion Showreel</h4>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Kompilasi energi, ritme, dan pergerakan dinamis terbaik kami.</p>
+                </div>
+            </div>
+            <!-- Card 2 -->
+            <div class="glass-panel rounded-lg overflow-hidden group cursor-pointer">
+                <div class="h-64 overflow-hidden relative">
+                    <img alt="Brand Animation" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A clean, minimalist 3D rendering of a corporate logo being formed from liquid metal in a dark environment. The lighting is precise, casting soft reflections and deep shadows, emphasizing a premium brand identity. The color palette focuses on deep navies and bright, frosty cyan accents." src="https://lh3.googleusercontent.com/aida-public/AB6AXuACqbQ0saeKjKjnlh9CRGMFb7toGb1zLXxnQF2k9zqEBU8RohFpv8hjNf8xGkKbCQvOL1ftcft-srmj7DOmV-n-SeeBJ5402L3DetkH6E4lYeIUinnR2YzCHgZx_K5VXro9WA3qoQEHsZa7kl9ZMmGiLH2sI7TX21hXYzLnl6aEv2alcT8NfwnDidpJkvfszntapE6zVO2QvizfdmHU7XNmgRCgsoHp8uQx79UF1zj3s7hCfbNqNmDzxBJrh8QjOiddqqXZXJEj128">
+                    <div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+                </div>
+                <div class="p-6">
+                    <h4 class="font-headline-md text-headline-md text-primary text-[24px] mb-2">Brand Animation</h4>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Menghidupkan identitas statis menjadi entitas yang berkarakter.</p>
+                </div>
+            </div>
+            <!-- Card 3 -->
+            <div class="glass-panel rounded-lg overflow-hidden group cursor-pointer">
+                <div class="h-64 overflow-hidden relative">
+                    <img alt="3D Visualization" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="A highly detailed 3D visualization of futuristic technology components, rendered with hyper-realistic textures. The scene utilizes cinematic lighting techniques, with soft, ambient volumetric lighting contrasting against stark, precise laser-like blue highlights. It portrays technical sophistication and cutting-edge design capabilities." src="https://lh3.googleusercontent.com/aida-public/AB6AXuCjTqtL9kDdehJXmTv-DosZAAaAq6YPfxdtC9QEbtI6C0stgmDd2xxpTGk855hSSNU_tmBoVWx8GEuCmGoq36jk2jla8umW1D36y3qYm4DhoyibtD4kDRXb2l9hiwsl3SnKWLTHglWfFYknsaPmQOi2ztAGq4jztNCbSW-5PoXgAOgsE39J5EH6sMmvH06-fmkvq1Im6trtVNQ1pgZ9AVXa_iQ7vz4iKr_Z-32AdAO65oy2oVEVrcnAtjydVOSDreRS8s62EpBlc1M">
+                    <div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+                </div>
+                <div class="p-6">
+                    <h4 class="font-headline-md text-headline-md text-primary text-[24px] mb-2">3D Visualization</h4>
+                    <p class="font-body-md text-body-md text-on-surface-variant">Membangun realitas fotorealistik dari ruang hampa digital.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NEW SECTION: Featured Short Video -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-xl relative">
+        <div class="ambient-glow bottom-0 right-0"></div>
+        <div class="flex flex-col items-center text-center mb-10">
+            <h2 class="font-label-caps text-label-caps text-primary-fixed mb-2">BEHIND THE SCENES</h2>
+            <h3 class="font-headline-md text-headline-md text-primary">Proses Kreatif</h3>
+        </div>
+        
+        <div class="flex justify-center items-center">
+            <div class="glass-panel p-2 rounded-2xl shadow-2xl shadow-primary-fixed/10">
+                <div class="relative w-full max-w-[350px] aspect-[9/16] rounded-xl overflow-hidden bg-black">
+                    <iframe 
+                        class="absolute top-0 left-0 w-full h-full"
+                        src="https://www.youtube.com/embed/mE-Kib-lu3k" 
+                        title="YouTube video player" 
+                        frameborder="0" 
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- End New Section -->
+
+    <!-- Project Section -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-xl border-t border-white/5">
+        <h2 class="font-label-caps text-label-caps text-primary-fixed mb-8">STUDI KASUS UNGGULAN</h2>
+        <div class="glass-panel rounded-xl overflow-hidden">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-0">
+                <div class="md:col-span-8 h-[512px] md:h-auto relative overflow-hidden">
+                    <img alt="Project Cyberblue" class="w-full h-full object-cover" data-alt="A sprawling, abstract 3D landscape dominated by geometric structures and neon-cyan glowing circuitry. The scene feels like a dive into a digital mainframe, rendered with high-end cinematic quality. Deep blacks contrast sharply with vibrant, frosty blue luminous elements, creating a moody, high-tech atmosphere." src="https://drive.google.com/file/d/1dXnKorPkHC56tSzElmq8LysdySoeibMU/view?usp=sharing">
+                    <!-- Play Button Overlay -->
+                    <div class="absolute inset-0 flex items-center justify-center bg-background/20 group hover:bg-background/10 transition-colors cursor-pointer">
+                        <div class="w-20 h-20 rounded-full glass-panel flex items-center justify-center group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-primary-fixed text-4xl">play_arrow</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="md:col-span-4 p-8 md:p-12 flex flex-col justify-center bg-surface-dim/50 backdrop-blur-md">
+                    <h3 class="font-headline-lg text-headline-lg text-primary mb-4 text-[36px]">Project Cyberblue</h3>
+                    <p class="font-body-md text-body-md text-on-surface-variant mb-8">
+                            Sebuah eksplorasi visual ke dalam jaringan saraf digital. Kami merancang rangkaian animasi abstrak yang merepresentasikan aliran data instan untuk kampanye global produk teknologi terkemuka. Menampilkan teknik simulasi partikel tingkat lanjut dan pencahayaan volumetrik.
+                        </p>
+                    <div>
+                        <button class="text-primary-fixed font-label-caps text-label-caps flex items-center gap-2 hover:text-primary transition-colors">
+                                LIHAT KASUS LENGKAP
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Testimony Section -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-xl relative">
+        <div class="ambient-glow bottom-0 left-0"></div>
+        <h2 class="font-label-caps text-label-caps text-primary-fixed mb-12 text-center">TESTIMONI</h2>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Testimony 1 -->
+            <div class="glass-panel p-8 rounded-lg relative group">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-fixed to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <span class="material-symbols-outlined text-primary-fixed/30 text-4xl mb-6">format_quote</span>
+                <p class="font-body-md text-body-md text-on-surface mb-8 italic">"Diffuser tidak hanya membuat video, mereka menciptakan mahakarya visual. Perhatian mereka terhadap detail pencahayaan dan gerakan benar-benar membedakan mereka dari studio lain."</p>
+                <div>
+                    <p class="font-headline-md text-headline-md text-primary text-[18px]">Sarah Jenkins</p>
+                    <p class="font-label-caps text-label-caps text-on-surface-variant">Creative Director, Nexus</p>
+                </div>
+            </div>
+            <!-- Testimony 2 -->
+            <div class="glass-panel p-8 rounded-lg relative group">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-fixed to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <span class="material-symbols-outlined text-primary-fixed/30 text-4xl mb-6">format_quote</span>
+                <p class="font-body-md text-body-md text-on-surface mb-8 italic">"Bekerja dengan Diffuser adalah pengalaman yang mulus. Mereka memahami visi abstrak kami dan mengubahnya menjadi animasi 3D yang sangat presisi dan elegan."</p>
+                <div>
+                    <p class="font-headline-md text-headline-md text-primary text-[18px]">David Chen</p>
+                    <p class="font-label-caps text-label-caps text-on-surface-variant">CMO, TechFlow</p>
+                </div>
+            </div>
+            <!-- Testimony 3 -->
+            <div class="glass-panel p-8 rounded-lg relative group">
+                <div class="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-primary-fixed to-transparent opacity-0 group-hover:opacity-100 transition-opacity"></div>
+                <span class="material-symbols-outlined text-primary-fixed/30 text-4xl mb-6">format_quote</span>
+                <p class="font-body-md text-body-md text-on-surface mb-8 italic">"Hasil akhir dari kampanye kami melampaui ekspektasi. Estetika gelap dan minimalis yang mereka bawa memberikan kesan premium yang persis kami butuhkan."</p>
+                <div>
+                    <p class="font-headline-md text-headline-md text-primary text-[18px]">Amanda Rosales</p>
+                    <p class="font-label-caps text-label-caps text-on-surface-variant">Brand Manager, Aura Space</p>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- CTA Section -->
+    <section class="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-stack-xl text-center relative">
+        <div class="glass-panel p-16 rounded-2xl relative overflow-hidden">
+            <div class="ambient-glow top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[500px] h-[500px]"></div>
+            <div class="relative z-10">
+                <h2 class="font-display-lg text-display-lg md:text-display-lg text-headline-lg-mobile text-primary mb-6">Ready to move your brand?</h2>
+                <p class="font-body-lg text-body-lg text-on-surface-variant mb-10 max-w-xl mx-auto">Mari berdiskusi tentang proyek Anda berikutnya dan ciptakan pengalaman visual yang tak terlupakan bersama Diffuser.</p>
+                <button class="bg-primary-fixed text-on-primary-fixed font-label-caps text-label-caps px-10 py-5 rounded hover:bg-opacity-90 transition-all duration-200 text-lg">
+                        HUBUNGI KAMI SEKARANG
+                    </button>
+            </div>
+        </div>
+    </section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-dim py-stack-md border-t border-white/5">
+    <div class="flex flex-col md:flex-row justify-between items-center w-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
+        <div class="font-headline-md text-headline-md text-primary mb-6 md:mb-0">Diffuser</div>
+        <div class="flex gap-6 mb-6 md:mb-0">
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#">Instagram</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#">Vimeo</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#">LinkedIn</a>
+            <a class="font-body-md text-body-md text-on-surface-variant hover:text-primary-fixed transition-colors duration-200" href="#">Privacy Policy</a>
+        </div>
+        <div class="font-body-md text-body-md text-on-surface-variant text-sm">
+                © 2024 Diffuser Motion Graphics. All rights reserved.
+            </div>
+    </div>
+</footer>
+</body>
+</html>
